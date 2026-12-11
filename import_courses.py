@@ -1,17 +1,20 @@
 import os
 import re
 import sys
+import csv
 import django
 
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'Capstone.settings')
 django.setup()
 
-import openpyxl
 from main.models import Course
-#To run this script for a different course sheet -> import_courses.py <path_to_spreadsheet>
+# To run this script for a different course sheet -> python import_courses.py <path_to_csv>
+# Expected columns: Course Code, Major, Course Title, Course Credits, Course Description
+
+
 def parse_course(val):
     s = str(val).strip()
-    if re.match(r'^\d+\s*[--]\s*\d+$', s):
+    if re.match(r'^\d+\s*[-–]\s*\d+$', s):
         return None
     try:
         return int(float(s))
@@ -19,40 +22,52 @@ def parse_course(val):
         return None
 
 
-def import_courses(path):
-    wb = openpyxl.load_workbook(path, data_only=True)
-    ws = wb.active
+def clean(val):
+    """Strip whitespace; treat empty cells as None."""
+    if val is None:
+        return None
+    s = str(val).strip()
+    return s or None
 
+
+def import_courses(path):
     imported = 0
     skipped = []
 
-    for row in ws.iter_rows(min_row=2, values_only=True):
-        code = row[0]          # Column A: Course Code
-        major = row[1]         # Column B: Major
-        title = row[2]         # Column C: Course Title
-        credits_raw = row[3]   # Column D: Course Credits
-        description = row[4]   # Column E: Course Description
+    # utf-8-sig removes the hidden BOM character Excel adds to the start of CSV files
+    with open(path, newline='', encoding='utf-8-sig') as f:
+        reader = csv.reader(f)
+        next(reader, None)  # skip header row
 
-        if code is None or title is None:
-            continue
+        for row in reader:
+            row = (row + [None] * 5)[:5]  # pad short rows so indexing never fails
 
-        credits = parse_course(credits_raw)
+            code = clean(row[0])          # Column A: Course Code
+            major = clean(row[1])         # Column B: Major
+            title = clean(row[2])         # Column C: Course Title
+            credits_raw = clean(row[3])   # Column D: Course Credits
+            description = clean(row[4])   # Column E: Course Description
 
-        if credits is None:
-            skipped.append((code, title, credits_raw))
-            continue
+            if code is None or title is None:
+                continue
 
-        Course.objects.update_or_create(
-            course_code=str(code).strip(),
-            defaults={
-                'course_name': str(title).strip(),
-                'course_credits': credits,
-                'course_details': str(description).strip() if description else '',
-                'major': str(major).strip() if major else '',
-            }
-        )
+            credits = parse_course(credits_raw)
 
-        imported += 1
+            if credits is None:
+                skipped.append((code, title, credits_raw))
+                continue
+
+            Course.objects.update_or_create(
+                course_code=code,
+                defaults={
+                    'course_name': title,
+                    'course_credits': credits,
+                    'course_details': description or '',
+                    'major': major or '',
+                }
+            )
+
+            imported += 1
 
     print(f"Imported {imported} courses.")
     print(f"Skipped {len(skipped)} courses with credit ranges:")
@@ -60,8 +75,9 @@ def import_courses(path):
     for code, title, raw in skipped:
         print(f"  {code} - {title} (credits: {raw!r})")
 
+
 if __name__ == '__main__':
     if len(sys.argv) != 2:
-        print("Usage: python import_courses.py path/to/catalog.xlsx")
+        print("Usage: python import_courses.py path/to/courses.csv")
         sys.exit(1)
     import_courses(sys.argv[1])

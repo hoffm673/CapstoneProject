@@ -12,11 +12,11 @@ so you can check any summary/classification logic against a known answer:
 
 Each course is written around a deliberate "story" so aggregates have signal:
     COMP SCI 101 / Dr. Joe   -> easy, light workload, well-liked instructor
-    COMP SCI 200 / Dr. Joe   -> same course, strong instructor
-    COMP SCI 200 / Dr. Jane  -> same course, weak instructor (compare by professor)
-    COMP SCI 351 / Dr. ABC   -> hard material, heavy workload, "hard but fair"
-    COMP SCI 400 / Dr. ABC   -> time consuming but NOT difficult (busywork)
-    COMP SCI 506 / Dr. Jane  -> polarized / disorganized
+    COMPSCI 250 / Dr. Joe   -> same course, strong instructor
+    COMPSCI 250 / Dr. Jane  -> same course, weak instructor (compare by professor)
+    COMPSCI 351 / Dr. ABC   -> hard material, heavy workload, "hard but fair"
+    COMPSCI 361 / Dr. ABC   -> time consuming but NOT difficult (busywork)
+    COMPSCI 537 / Dr. Jane  -> polarized / disorganized
 
 It also includes a few edge cases: a review whose scores disagree with its text,
 a one-line review, and informal slang.
@@ -53,11 +53,11 @@ MAJORS = [
 ]
 
 COURSES = {
-    "COMP SCI 101": {"name": "Introduction to CS", "credits": 3, "profs": ["Dr. Joe"]},
-    "COMP SCI 200": {"name": "Intermediate CS", "credits": 4, "profs": ["Dr. Joe", "Dr. Jane"]},
-    "COMP SCI 351": {"name": "Algorithm Design & Analysis", "credits": 3, "profs": ["Dr. ABC"]},
-    "COMP SCI 400": {"name": "CS 400", "credits": 3, "profs": ["Dr. ABC"]},
-    "COMP SCI 506": {"name": "CS 506", "credits": 3, "profs": ["Dr. Jane"]},
+    "COMP SCI 101": {"name": "Introductory Computer Programming", "credits": 3, "profs": ["Dr. Joe"]},
+    "COMPSCI 250": {"name": "Intermediate Computer Programming", "credits": 4, "profs": ["Dr. Joe", "Dr. Jane"]},
+    "COMPSCI 351": {"name": "Data Structures and Algorithms", "credits": 3, "profs": ["Dr. ABC"]},
+    "COMPSCI 361": {"name": "Introduction to Software Engineering", "credits": 3, "profs": ["Dr. ABC"]},
+    "COMPSCI 537": {"name": "Introduction to Operating Systems", "credits": 3, "profs": ["Dr. Jane"]},
 }
 
 
@@ -108,122 +108,122 @@ REVIEWS = [
       "ez class lol. joe is goated, just do the labs and ur good",
       "positive", "easy", "light", "informal_slang"),
 
-    # ---- COMP SCI 200 / Dr. Joe: strong instructor ----
-    r("COMP SCI 200", "Dr. Joe", 3, 3,
+    # ---- COMPSCI 250 / Dr. Joe: strong instructor ----
+    r("COMPSCI 250", "Dr. Joe", 3, 3,
       "Dr. Joe made recursion actually click for me. Projects are a step up from 101 but very "
       "doable if you start early.",
       "positive", "moderate", "moderate", "great_instructor"),
-    r("COMP SCI 200", "Dr. Joe", 3, 4,
+    r("COMPSCI 250", "Dr. Joe", 3, 4,
       "Projects take a full weekend each, but the material itself is fair. Dr. Joe's lectures "
       "are organized and he posts recordings.",
       "positive", "moderate", "heavy", "great_instructor"),
-    r("COMP SCI 200", "Dr. Joe", 2, 3,
+    r("COMPSCI 250", "Dr. Joe", 2, 3,
       "Take this with Dr. Joe if you can. Clear expectations, fair grading, reasonable workload.",
       "positive", "easy", "moderate", "great_instructor"),
-    r("COMP SCI 200", "Dr. Joe", 4, 3,
+    r("COMPSCI 250", "Dr. Joe", 4, 3,
       "Harder than I expected, the data structures unit was rough. Dr. Joe was really helpful "
       "though.",
       "positive", "hard", "moderate", "great_instructor"),
 
-    # ---- COMP SCI 200 / Dr. Jane: weak instructor ----
-    r("COMP SCI 200", "Dr. Jane", 4, 4,
+    # ---- COMPSCI 250 / Dr. Jane: weak instructor ----
+    r("COMPSCI 250", "Dr. Jane", 4, 4,
       "Dr. Jane reads straight off the slides and rarely takes questions. I learned more from "
       "YouTube than from lecture.",
       "negative", "hard", "heavy", "poor_instructor"),
-    r("COMP SCI 200", "Dr. Jane", 4, 3,
+    r("COMPSCI 250", "Dr. Jane", 4, 3,
       "The material honestly isn't that bad, the instructor just makes it confusing. Assignments "
       "were posted late with unclear instructions.",
       "negative", "moderate", "moderate", "score_text_mismatch"),
-    r("COMP SCI 200", "Dr. Jane", 5, 4,
+    r("COMPSCI 250", "Dr. Jane", 5, 4,
       "Grading felt random and feedback was nonexistent. Avoid Dr. Jane's section if you have "
       "the option.",
       "negative", "hard", "heavy", "poor_instructor"),
-    r("COMP SCI 200", "Dr. Jane", 3, 3,
+    r("COMPSCI 250", "Dr. Jane", 3, 3,
       "Dr. Jane clearly knows the material, she's just not great at explaining it. Office hours "
       "were more useful than lectures.",
       "mixed", "moderate", "moderate", "poor_instructor"),
-    r("COMP SCI 200", "Dr. Jane", 4, 5,
+    r("COMPSCI 250", "Dr. Jane", 4, 5,
       "Way too much work for a 4 credit class, and the lectures didn't prepare us for the "
       "projects at all.",
       "negative", "hard", "heavy", "poor_instructor"),
 
-    # ---- COMP SCI 351 / Dr. ABC: hard material, heavy workload, fair instructor ----
-    r("COMP SCI 351", "Dr. ABC", 5, 5,
+    # ---- COMPSCI 351 / Dr. ABC: hard material, heavy workload, fair instructor ----
+    r("COMPSCI 351", "Dr. ABC", 5, 5,
       "Hardest class in the major, no question. Dr. ABC is brilliant and fair, but the proofs on "
       "the problem sets took me 15+ hours a week.",
       "positive", "hard", "heavy", "hard_but_fair"),
-    r("COMP SCI 351", "Dr. ABC", 5, 4,
+    r("COMPSCI 351", "Dr. ABC", 5, 4,
       "Brutal exams. Dr. ABC is clear in lecture, but the jump from lecture examples to the "
       "homework is huge.",
       "positive", "hard", "heavy", "hard_but_fair"),
-    r("COMP SCI 351", "Dr. ABC", 4, 5,
+    r("COMPSCI 351", "Dr. ABC", 4, 5,
       "Don't pair this with another heavy class. The problem sets are long. You will learn a "
       "ton though.",
       "none", "hard", "heavy", "hard_heavy"),
-    r("COMP SCI 351", "Dr. ABC", 5, 5,
+    r("COMPSCI 351", "Dr. ABC", 5, 5,
       "I struggled the entire semester. The pace is fast and Dr. ABC assumes you remember all of "
       "discrete math.",
       "negative", "hard", "heavy", "hard_heavy"),
-    r("COMP SCI 351", "Dr. ABC", 4, 4,
+    r("COMPSCI 351", "Dr. ABC", 4, 4,
       "Challenging but rewarding. Go to every TA session, they make all the difference.",
       "none", "hard", "heavy", "hard_but_fair"),
-    r("COMP SCI 351", "Dr. ABC", 3, 4,
+    r("COMPSCI 351", "Dr. ABC", 3, 4,
       "Honestly not as bad as everyone says if your math background is strong. Dr. ABC's notes "
       "are excellent.",
       "positive", "moderate", "heavy", "hard_but_fair"),
-    r("COMP SCI 351", "Dr. ABC", 5, 5,
+    r("COMPSCI 351", "Dr. ABC", 5, 5,
       "Worst semester of my life because of this course, but Dr. ABC was always willing to help "
       "in office hours.",
       "positive", "hard", "heavy", "hard_but_fair"),
 
-    # ---- COMP SCI 400 / Dr. ABC: time consuming, NOT difficult ----
-    r("COMP SCI 400", "Dr. ABC", 2, 5,
+    # ---- COMPSCI 361 / Dr. ABC: time consuming, NOT difficult ----
+    r("COMPSCI 361", "Dr. ABC", 2, 5,
       "None of the concepts are hard, it's just an enormous amount of busywork. Weekly reports, "
       "peer reviews, and a semester-long project.",
       "none", "easy", "heavy", "time_consuming_not_difficult"),
-    r("COMP SCI 400", "Dr. ABC", 2, 4,
+    r("COMPSCI 361", "Dr. ABC", 2, 4,
       "Easy material, tons of hours. Budget at least 10 hours a week for the group project.",
       "none", "easy", "heavy", "time_consuming_not_difficult"),
-    r("COMP SCI 400", "Dr. ABC", 1, 5,
+    r("COMPSCI 361", "Dr. ABC", 1, 5,
       "Nothing in this class is conceptually difficult. The problem is the sheer volume of "
       "deliverables every single week.",
       "none", "easy", "heavy", "time_consuming_not_difficult"),
-    r("COMP SCI 400", "Dr. ABC", 2, 5,
+    r("COMPSCI 361", "Dr. ABC", 2, 5,
       "Dr. ABC is nice and the lectures are easy to follow, but the workload is way out of "
       "proportion for 3 credits.",
       "positive", "easy", "heavy", "time_consuming_not_difficult"),
-    r("COMP SCI 400", "Dr. ABC", 3, 4,
+    r("COMPSCI 361", "Dr. ABC", 3, 4,
       "Time sink. The documentation requirements on every assignment are excessive, and I "
       "learned little I didn't already know.",
       "none", "moderate", "heavy", "time_consuming_not_difficult"),
-    r("COMP SCI 400", "Dr. ABC", 2, 4,
+    r("COMPSCI 361", "Dr. ABC", 2, 4,
       "If you're organized and stay on top of deadlines it's a guaranteed good grade. Just very "
       "time consuming.",
       "none", "easy", "heavy", "time_consuming_not_difficult"),
-    r("COMP SCI 400", "Dr. ABC", 1, 3,
+    r("COMPSCI 361", "Dr. ABC", 1, 3,
       "Material is simple and the workload was fine once our group split tasks evenly.",
       "none", "easy", "moderate", "contrarian"),
 
-    # ---- COMP SCI 506 / Dr. Jane: polarized / disorganized ----
-    r("COMP SCI 506", "Dr. Jane", 3, 3,
+    # ---- COMPSCI 537 / Dr. Jane: polarized / disorganized ----
+    r("COMPSCI 537", "Dr. Jane", 3, 3,
       "Interesting topics but the course is disorganized. Deadlines changed twice without "
       "notice.",
       "negative", "moderate", "moderate", "disorganized"),
-    r("COMP SCI 506", "Dr. Jane", 2, 2,
+    r("COMPSCI 537", "Dr. Jane", 2, 2,
       "Honestly a pretty chill class. Dr. Jane is laid back and the final project is "
       "open-ended.",
       "positive", "easy", "light", "polarized"),
-    r("COMP SCI 506", "Dr. Jane", 4, 4,
+    r("COMPSCI 537", "Dr. Jane", 4, 4,
       "Dr. Jane never posted grades until the last week, so I had no idea where I stood. The "
       "material was challenging too.",
       "negative", "hard", "heavy", "disorganized"),
-    r("COMP SCI 506", "Dr. Jane", 3, 2,
+    r("COMPSCI 537", "Dr. Jane", 3, 2,
       "Light workload, but lectures wander off topic a lot. Fine if you're self-motivated.",
       "negative", "moderate", "light", "disorganized"),
-    r("COMP SCI 506", "Dr. Jane", 2, 3,
+    r("COMPSCI 537", "Dr. Jane", 2, 3,
       "Loved this class. Dr. Jane brings in real industry examples and is very approachable.",
       "positive", "easy", "moderate", "polarized"),
-    r("COMP SCI 506", "Dr. Jane", 3, 3,
+    r("COMPSCI 537", "Dr. Jane", 3, 3,
       "It's okay.",
       "none", "moderate", "moderate", "minimal_text"),
 ]

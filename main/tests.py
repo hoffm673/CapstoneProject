@@ -11,7 +11,7 @@ class CourseDetailTests(TestCase):
         """Create a reusable course with one professor for each test."""
         self.professor = Professor.objects.create(professor_name='Dr. Test')
         self.course = Course.objects.create(
-            course_code='COMP SCI 351',
+            course_code='COMPSCI 351',
             course_name='Algorithm Design and Analysis',
             course_credits=3
         )
@@ -32,7 +32,7 @@ class CourseDetailTests(TestCase):
         response = self.client.get(reverse('course_detail', args=[self.course.id]))
 
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, 'COMP SCI 351')
+        self.assertContains(response, 'COMPSCI 351')
         self.assertContains(response, 'Algorithm Design and Analysis')
         self.assertContains(response, 'Dr. Test')
         self.assertContains(response, '4.0')
